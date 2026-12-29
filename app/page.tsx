@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { getEpisodes } from "@/lib/youtube";
-import { PLACEHOLDER_EVENTS, PLACEHOLDER_PRODUCTS, SCHEDULE } from "@/lib/placeholders";
+import { getEpisodes, getEvents, getProducts } from "@/lib/data";
+import { SCHEDULE } from "@/lib/placeholders";
 import EpisodeTape from "@/components/EpisodeTape";
 import HeroMic from "@/components/HeroMic";
 
 export const revalidate = 3600;
 
 export default async function Home() {
-  const episodes = await getEpisodes(6);
+  const [episodes, events, products] = await Promise.all([getEpisodes(6), getEvents(), getProducts()]);
   return (
     <>
       <section className="hero">
@@ -65,7 +65,7 @@ export default async function Home() {
       <section className="section">
         <h2>Upcoming Events</h2>
         <div className="grid">
-          {PLACEHOLDER_EVENTS.filter((e) => e.status === "upcoming").map((e) => (
+          {events.filter((e) => e.status === "upcoming").map((e) => (
             <article key={e.id} className="ticket">
               <small className="eyebrow">Admit one</small>
               <h3>{e.title}</h3>
@@ -79,11 +79,11 @@ export default async function Home() {
       <section className="section">
         <h2>Featured Merch</h2>
         <div className="grid">
-          {PLACEHOLDER_PRODUCTS.map((p) => (
+          {products.map((p) => (
             <article key={p.id} className="tape">
               <div className="tape-thumb tape-thumb-empty">[PLACEHOLDER photo]</div>
               <h3>{p.name}</h3>
-              <p>KES {p.priceKes.toLocaleString()} [PLACEHOLDER price]</p>
+              <p>KES {p.priceKes.toLocaleString()}{p.placeholder ? " [PLACEHOLDER price]" : ""}</p>
               <Link href="/shop">Shop →</Link>
             </article>
           ))}

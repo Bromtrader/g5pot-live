@@ -1,4 +1,4 @@
-import { getEpisodes } from "@/lib/youtube";
+import { getEpisodes } from "@/lib/data";
 import EpisodeTape from "@/components/EpisodeTape";
 
 export const revalidate = 3600;
