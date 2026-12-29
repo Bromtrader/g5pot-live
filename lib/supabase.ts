@@ -1,19 +1,17 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// Public project config. The publishable key is safe in the browser;
-// row-level security is what protects the data. Env vars override these.
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ??
-  "https://uocdpkurecesjxkloksv.supabase.co";
+// Config comes from env vars only (.env.local locally, hosting env in prod).
+// The publishable key is browser-visible by design; RLS protects the data.
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
-  "sb_publishable_TAUR50i84vwjasRVU_IrtA_zTyV2Ksn";
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 let browserClient: SupabaseClient | null = null;
 
 /** Browser client (publishable key + RLS). */
-export function getSupabaseBrowser(): SupabaseClient {
+export function getSupabaseBrowser(): SupabaseClient | null {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return null;
   browserClient ??= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   return browserClient;
 }
@@ -21,6 +19,6 @@ export function getSupabaseBrowser(): SupabaseClient {
 /** Server client. Service role bypasses RLS — server routes only, never import in client components. */
 export function getSupabaseServer(): SupabaseClient | null {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) return null;
+  if (!SUPABASE_URL || !key) return null;
   return createClient(SUPABASE_URL, key, { auth: { persistSession: false } });
 }
