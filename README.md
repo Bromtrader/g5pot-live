@@ -18,3 +18,14 @@ YouTube: [@hhthepriest](https://youtube.com/@hhthepriest) — latest episodes im
 - Live radio: AzuraCast/Icecast VPS + moderated chat
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/SECURITY.md](docs/SECURITY.md).
+
+## Develop
+```bash
+npm install
+cp .env.example .env.local   # fill Supabase keys; never commit secrets
+npm run dev                  # http://localhost:3000
+npm run typecheck
+npm run build
+```
+Database: run `supabase/schema.sql` in the Supabase SQL editor (RLS included).
+Deploy: Vercel + Cloudflare DNS. See docs/ROADMAP.md, docs/SECURITY.md.
