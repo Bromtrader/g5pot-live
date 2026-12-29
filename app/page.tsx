@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getEpisodes } from "@/lib/youtube";
 import { PLACEHOLDER_EVENTS, PLACEHOLDER_PRODUCTS, SCHEDULE } from "@/lib/placeholders";
 import EpisodeTape from "@/components/EpisodeTape";
+import HeroMic from "@/components/HeroMic";
 
 export const revalidate = 3600;
 
@@ -10,18 +11,44 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">CH 01 · The Broadcast</p>
-        <h1>G5POT<span>LIVE</span></h1>
-        <p>[PLACEHOLDER tagline — set in Admin]</p>
+        <div className="hero-copy">
+          <p className="eyebrow hero-eyebrow">The Broadcast</p>
+          <h1>G5POT<span>LIVE</span></h1>
+          <p className="hero-tagline">raw conversations, live energy, no script</p>
+          <div className="hero-ctas">
+            <Link href="/live" className="pill pill-solid">Live &amp; schedule</Link>
+            <Link href="/episodes" className="pill pill-outline">Watch episodes</Link>
+          </div>
+        </div>
+        <div className="hero-art" aria-hidden="true"><HeroMic /></div>
       </section>
 
-      <section className="section">
-        <h2>Programme Guide</h2>
-        <div className="guide">
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <span key={i}>G5POT LIVE + NO SCRIPT + ALL ENERGY +&nbsp;</span>
+          ))}
+        </div>
+      </div>
+
+      <section className="section guide-section">
+        <div className="guide-head">
+          <h2>Programme Guide</h2>
+          <Link href="/live" className="guide-live-link">Live page</Link>
+        </div>
+        <div className="guide" role="table" aria-label="Programme guide">
+          <div className="guide-header" role="row">
+            <span role="columnheader">Time</span>
+            <span role="columnheader">Programme</span>
+            <span role="columnheader" className="guide-status">Status</span>
+          </div>
           {SCHEDULE.map((s, i) => (
-            <div key={s.day} className={`guide-row ${i === 0 ? "live" : ""}`}>
-              <div><small>{s.day}</small><div>{s.show}</div></div>
-              <div>{i === 0 ? <span className="on-air"><i />NEXT / LIVE</span> : s.time}</div>
+            <div key={s.day} role="row" className={`guide-row ${i === 0 ? "live" : ""}`}>
+              <span role="cell" className="guide-time">{s.day} · {s.time}</span>
+              <span role="cell" className="guide-show">{s.show}</span>
+              <span role="cell" className="guide-status">
+                {i === 0 ? <span className="on-air"><i />NEXT / LIVE</span> : "[PLACEHOLDER]"}
+              </span>
             </div>
           ))}
         </div>
